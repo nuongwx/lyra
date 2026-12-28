@@ -1,6 +1,6 @@
 # lyra
 
-spotify lyrics on your (w\*ndows) taskbar, because productivity was never the point anyway.
+For all your lyrical needs. Unless you listen to instrumentals, in which case, why are you here?
 
 ![Three layouts in the taskbar](docs/images/taskbar.png)
 
