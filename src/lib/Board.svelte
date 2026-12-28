@@ -76,8 +76,9 @@
     cursor: pointer;
   }
 
-  button:hover {
+  .board figure > button:hover:not(:disabled) {
     outline: 1px solid var(--line);
+    background: none;
   }
 
   .chosen figcaption {

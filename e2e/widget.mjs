@@ -309,6 +309,12 @@ try {
       await editor.run(`$$('.board figure > button')[${i}].click()`);
       await editor.until(names[i], `$$('.board figure')[${i}].classList.contains('chosen')`);
     }
+    await editor.point(await editor.at(`$('.board figure > button')`));
+    await editor.until('the highlight', `$('.board figure > button').matches(':hover')`);
+    const behind = await editor.run(
+      `getComputedStyle($('.board figure > button')).backgroundColor`,
+    );
+    equal(behind, 'rgba(0, 0, 0, 0)', 'the colour over a preview under the mouse');
     await editor.set(`$('.bar select')`, '', 'change');
     await editor.until('the song that is playing', `$('.stage').innerText.trim() !== ''`);
   });
