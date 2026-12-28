@@ -2,7 +2,9 @@
 
 spotify lyrics on your (w\*ndows) taskbar, because productivity was never the point anyway.
 
-![lyra](docs/images/customize.png)
+![Three layouts in the taskbar](docs/images/taskbar.png)
+
+![Changing the layout](docs/images/customize.png)
 
 Right-click it to change things. More in the [wiki](https://github.com/nuongwx/lyra/wiki).
 Lyrics come from [LRCLIB](https://lrclib.net) or your own files.
