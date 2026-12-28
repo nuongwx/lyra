@@ -1,0 +1,9 @@
+/target/
+/dist/
+/node_modules/
+/src-tauri/gen/
+/notes/
+/tools/
+/.claude/
+*.log
+.DS_Store

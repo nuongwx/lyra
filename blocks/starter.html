@@ -1,0 +1,49 @@
+<script type="application/json" id="lyra">
+  {
+    "about": "Shows what a block of your own can do. Copy it to start your own.",
+    "clicks": true,
+    "options": {
+      "size": { "number": 13, "from": 8, "to": 24, "about": "Of the words, in pixels." },
+      "dot": { "color": "accent", "about": "Of the dot." },
+      "shape": { "choice": "round", "of": ["round", "square"], "about": "Of the dot." },
+      "count": { "switch": true, "about": "Whether to count the words in the line." }
+    }
+  }
+</script>
+
+<style>
+  body {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: calc(var(--size) * 1px);
+    white-space: nowrap;
+  }
+
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--dot);
+  }
+
+  .paused .dot {
+    opacity: 0.3;
+  }
+
+  small {
+    color: var(--muted);
+  }
+</style>
+
+<div class="dot" data-click="playPause"></div>
+<span>{line|title}</span>
+<small></small>
+
+<script>
+  lyra.on(({ values, options }) => {
+    const words = values.line.split(/\s+/).filter(Boolean).length;
+    document.querySelector('small').textContent = options.count && words ? `${words} words` : '';
+    document.querySelector('.dot').style.borderRadius = options.shape === 'round' ? '50%' : '0';
+  });
+</script>

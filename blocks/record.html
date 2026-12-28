@@ -1,0 +1,55 @@
+<script type="application/json" id="lyra">
+  {
+    "about": "The cover as a record that spins while the music plays.",
+    "width": 40,
+    "options": {
+      "seconds": { "number": 4, "from": 1, "to": 20, "about": "How long one turn takes." },
+      "label": { "number": 60, "from": 20, "to": 100, "about": "How much of it is the cover, in percent." },
+      "vinyl": { "color": "#111", "about": "Of the outside." }
+    }
+  }
+</script>
+
+<style>
+  .record {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    aspect-ratio: 1;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--vinyl) 0 5%, transparent 6%),
+      var(--art) center / calc(var(--label) * 1%) no-repeat;
+    mask: radial-gradient(circle closest-side, #000 98%, transparent);
+    animation: spin calc(var(--seconds) * 1s) linear infinite;
+    animation-play-state: paused;
+  }
+
+  .record::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-radial-gradient(circle, #fff1 0 1px, transparent 1px 3px),
+      var(--vinyl);
+    mask: radial-gradient(
+      circle closest-side,
+      transparent calc(var(--label) * 1% - 1px),
+      #000 calc(var(--label) * 1%)
+    );
+  }
+
+  .playing .record {
+    animation-play-state: running;
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+</style>
+
+<div class="record"></div>

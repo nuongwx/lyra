@@ -1,0 +1,12 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Karaoke",
+  "words": "fill",
+  "guessWords": true,
+  "singing": "accent",
+  "upcoming": "muted",
+  "long": "scroll",
+  "change": "roll",
+  "duration": 300,
+  "pause": "dots"
+}

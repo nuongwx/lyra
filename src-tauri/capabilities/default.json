@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the windows and the widget may do",
+  "windows": ["main", "customize", "preview", "widget-*"],
+  "permissions": ["core:event:default"]
+}

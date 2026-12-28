@@ -1,0 +1,7 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Roll",
+  "change": "roll",
+  "duration": 350,
+  "pause": "dots"
+}

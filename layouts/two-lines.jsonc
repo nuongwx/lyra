@@ -1,0 +1,5 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "Two lines",
+  "column": [{ "lyrics": true, "after": 1 }]
+}

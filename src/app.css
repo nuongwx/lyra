@@ -1,0 +1,40 @@
+:root {
+  --font: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --lyric-size: clamp(1.25rem, 6.4vw, 2.5rem);
+  --background: #10201f;
+  --text: #e4eeea;
+  --muted: #8fada6;
+  --upcoming: #6f938c;
+  --past: #4d6c67;
+  --active: #ffd08a;
+  --line: #24403d;
+
+  color-scheme: dark;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--background);
+}
+
+.widget {
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: -2px;
+}

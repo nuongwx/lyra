@@ -1,0 +1,11 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Glow in the colour of the cover",
+  "words": "glow",
+  "singing": "cover",
+  "shadow": 6,
+  "shadowColor": "cover",
+  "change": "fade",
+  "duration": 400,
+  "pause": "dots"
+}

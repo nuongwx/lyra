@@ -1,0 +1,11 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "Just a remote",
+  "gap": 6,
+  "row": [
+    { "text": "{title}", "size": 12, "color": "muted", "align": "right", "when": "width > 260" },
+    { "buttons": ["shuffle"], "when": "width > 200" },
+    { "buttons": ["previous", "playPause", "next"], "gap": 6 },
+    { "buttons": ["repeat"], "when": "width > 200" }
+  ]
+}

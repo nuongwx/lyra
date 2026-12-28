@@ -1,0 +1,14 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "Cover and title",
+  "gap": 12,
+  "row": [
+    { "art": 40, "radius": 6 },
+    {
+      "column": [
+        { "text": "{title}", "weight": 600 },
+        { "text": "{artist}", "size": 12, "color": "muted" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "lyra",
+  "identifier": "io.github.nuongwx.lyra",
+  "build": {
+    "beforeDevCommand": "pnpm web:dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm web:build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "lyra",
+        "width": 440,
+        "height": 680,
+        "minWidth": 300,
+        "minHeight": 240,
+        "theme": "Dark",
+        "backgroundColor": "#10201f"
+      },
+      {
+        "label": "customize",
+        "create": false,
+        "url": "index.html?view=customize",
+        "title": "Customize lyra",
+        "center": true,
+        "width": 1100,
+        "height": 820,
+        "minWidth": 780,
+        "minHeight": 420,
+        "theme": "Dark",
+        "backgroundColor": "#10201f"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: ipc: http://ipc.localhost; frame-src block: http://block.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "nuongwx",
+    "homepage": "https://github.com/nuongwx/lyra",
+    "shortDescription": "Lyrics and music controls in the Windows 11 taskbar",
+    "license": "MIT",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<script type="application/json" id="lyra">
+  {
+    "about": "Slow waves, made to be behind other blocks.",
+    "options": {
+      "colour": { "color": "cover", "about": "Of the waves." },
+      "seconds": { "number": 9, "from": 2, "to": 60, "about": "How long a wave takes." },
+      "strength": { "number": 0.35, "from": 0, "to": 1, "about": "From 0, invisible, to 1." }
+    }
+  }
+</script>
+
+<style>
+  body {
+    color: var(--colour);
+    opacity: var(--strength);
+  }
+
+  svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    fill: currentcolor;
+    animation: drift calc(var(--seconds) * 1s) linear infinite paused;
+  }
+
+  svg + svg {
+    opacity: 0.6;
+    animation-duration: calc(var(--seconds) * 1.7s);
+    animation-direction: reverse;
+  }
+
+  .playing svg {
+    animation-play-state: running;
+  }
+
+  @keyframes drift {
+    to {
+      translate: -50% 0;
+    }
+  }
+</style>
+
+<svg viewBox="0 0 400 40" preserveAspectRatio="none">
+  <path d="M0 24 Q25 12 50 24 T100 24 T150 24 T200 24 T250 24 T300 24 T350 24 T400 24 V40 H0Z" />
+</svg>
+<svg viewBox="0 0 400 40" preserveAspectRatio="none">
+  <path d="M0 28 Q50 8 100 28 T200 28 T300 28 T400 28 V40 H0Z" />
+</svg>

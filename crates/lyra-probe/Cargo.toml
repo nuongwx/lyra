@@ -1,0 +1,19 @@
+[package]
+name = "lyra-probe"
+description = "Prints what lyra sees and finds, without the UI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+lyra-core.workspace = true
+lyra-lyrics.workspace = true
+lyra-sources.workspace = true
+tokio.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

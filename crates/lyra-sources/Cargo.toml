@@ -1,0 +1,30 @@
+[package]
+name = "lyra-sources"
+description = "Playback sources, one module per platform API"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+lyra-core.workspace = true
+async-trait.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tokio.workspace = true
+tracing.workspace = true
+windows = { version = "0.61", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media",
+    "Media_Control",
+    "Storage_Streams",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows = { version = "0.61", features = ["Media_Playback"] }
+
+[lints]
+workspace = true

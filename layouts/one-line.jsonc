@@ -1,0 +1,9 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "One line",
+  "gap": 5,
+  "column": [
+    { "lyrics": true, "after": 0, "size": 15 },
+    { "progress": 2, "color": "accent", "click": "seek" }
+  ]
+}

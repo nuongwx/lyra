@@ -1,0 +1,16 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "Record and waves",
+  "gap": 10,
+  "row": [
+    { "custom": "waves", "behind": true },
+    { "custom": "record", "click": "openPlayer", "when": "width > 200" },
+    {
+      "column": [
+        { "lyrics": true, "after": 0 },
+        { "text": "{title} · {artist}", "size": 12, "color": "muted", "when": "singing" },
+        { "text": "{artist}", "size": 12, "color": "muted", "when": "not singing" }
+      ]
+    }
+  ]
+}

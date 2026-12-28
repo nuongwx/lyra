@@ -1,0 +1,7 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Ticker",
+  "long": "scroll",
+  "change": "slide",
+  "duration": 250
+}

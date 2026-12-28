@@ -1,0 +1,38 @@
+[package]
+name = "lyra"
+description = "Lyrics for whatever is playing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lyra-core.workspace = true
+lyra-lyrics.workspace = true
+lyra-sources.workspace = true
+percent-encoding = "2"
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+lyra-taskbar.workspace = true
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,2123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lyra layout",
+  "description": "What the lyra taskbar widget shows. Blocks hold other blocks.",
+  "allowTrailingCommas": true,
+  "anyOf": [
+    {
+      "type": "object",
+      "description": "Blocks side by side.",
+      "properties": {
+        "row": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "gap": {
+          "$ref": "#/$defs/row.gap"
+        },
+        "align": {
+          "$ref": "#/$defs/row.align"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "row"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "Blocks below each other.",
+      "properties": {
+        "column": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "gap": {
+          "$ref": "#/$defs/column.gap"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "column"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "One line of text.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Any words and placeholders. {line|title} shows the title while there is no line.\nline: The line being sung. Empty while paused, before the first line and without synced lyrics.\nnextLine: The next line with words. Empty whenever line is.\npreviousLine: The previous line with words.\ntitle: The name of the song.\nartist: Who it is by.\nalbum: The album.\nplayer: The app that is playing.\nposition: How far into the song, such as 1:23.\nduration: How long the song is.",
+          "examples": [
+            "{line|title}",
+            "{nextLine|artist}",
+            "{title} · {artist}"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "size": {
+          "$ref": "#/$defs/text.size"
+        },
+        "weight": {
+          "$ref": "#/$defs/text.weight"
+        },
+        "align": {
+          "$ref": "#/$defs/text.align"
+        },
+        "italic": {
+          "$ref": "#/$defs/text.italic"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "The line being sung and the ones around it. Takes every option of a style, which then wins over the style.",
+      "properties": {
+        "lyrics": {
+          "anyOf": [
+            {
+              "const": true,
+              "description": ""
+            },
+            {
+              "type": "string",
+              "description": ""
+            }
+          ],
+          "description": "true for the style chosen in the menu, or the name of a style, such as “karaoke”."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "before": {
+          "$ref": "#/$defs/lyrics.before"
+        },
+        "after": {
+          "$ref": "#/$defs/lyrics.after"
+        },
+        "align": {
+          "$ref": "#/$defs/lyrics.align"
+        },
+        "gap": {
+          "$ref": "#/$defs/lyrics.gap"
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "cjkFont": {
+          "$ref": "#/$defs/lyrics.cjkFont"
+        },
+        "size": {
+          "$ref": "#/$defs/lyrics.size"
+        },
+        "otherSize": {
+          "$ref": "#/$defs/lyrics.otherSize"
+        },
+        "weight": {
+          "$ref": "#/$defs/lyrics.weight"
+        },
+        "otherWeight": {
+          "$ref": "#/$defs/lyrics.otherWeight"
+        },
+        "italic": {
+          "$ref": "#/$defs/lyrics.italic"
+        },
+        "outline": {
+          "$ref": "#/$defs/lyrics.outline"
+        },
+        "outlineColor": {
+          "$ref": "#/$defs/lyrics.outlineColor"
+        },
+        "shadow": {
+          "$ref": "#/$defs/lyrics.shadow"
+        },
+        "shadowColor": {
+          "$ref": "#/$defs/lyrics.shadowColor"
+        },
+        "sung": {
+          "$ref": "#/$defs/lyrics.sung"
+        },
+        "singing": {
+          "$ref": "#/$defs/lyrics.singing"
+        },
+        "upcoming": {
+          "$ref": "#/$defs/lyrics.upcoming"
+        },
+        "long": {
+          "$ref": "#/$defs/lyrics.long"
+        },
+        "change": {
+          "$ref": "#/$defs/lyrics.change"
+        },
+        "duration": {
+          "$ref": "#/$defs/lyrics.duration"
+        },
+        "easing": {
+          "$ref": "#/$defs/lyrics.easing"
+        },
+        "words": {
+          "$ref": "#/$defs/lyrics.words"
+        },
+        "guessWords": {
+          "$ref": "#/$defs/lyrics.guessWords"
+        },
+        "pause": {
+          "$ref": "#/$defs/lyrics.pause"
+        },
+        "idle": {
+          "$ref": "#/$defs/lyrics.idle"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "lyrics"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "The cover, this many pixels wide.",
+      "properties": {
+        "art": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 48,
+          "description": "Pixels."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "art"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "A picture: a full path, or a file in the layouts folder.",
+      "properties": {
+        "image": {
+          "type": "string",
+          "description": "For example logo.png or D:/Pictures/logo.png."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "size": {
+          "$ref": "#/$defs/image.size"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "Buttons you can click.",
+      "properties": {
+        "buttons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/button"
+          },
+          "description": "Buttons, in this order."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "gap": {
+          "$ref": "#/$defs/buttons.gap"
+        },
+        "size": {
+          "$ref": "#/$defs/buttons.size"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "buttons"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "A bar, this many pixels thick.",
+      "properties": {
+        "progress": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 48,
+          "description": "Pixels."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/progress.click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "of": {
+          "$ref": "#/$defs/progress.of"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "progress"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "Empty room: this many pixels, or true for all that is left.",
+      "properties": {
+        "spacer": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2000,
+              "description": ""
+            },
+            {
+              "const": true,
+              "description": ""
+            }
+          ],
+          "description": "Pixels, or true for all that is left."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "spacer"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "A block of your own, made with HTML: a file in the blocks folder.",
+      "properties": {
+        "custom": {
+          "type": "string",
+          "description": "The name of the file, without .html. record, waves and starter come with lyra."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "click": {
+          "$ref": "#/$defs/click"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "behind": {
+          "$ref": "#/$defs/behind"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "height": {
+          "$ref": "#/$defs/custom.height"
+        },
+        "options": {
+          "$ref": "#/$defs/custom.options"
+        },
+        "$schema": {
+          "type": "string",
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "description": "What to call it."
+        },
+        "accent": {
+          "type": "string",
+          "description": "What “accent” means in this layout. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+          "examples": [
+            "text",
+            "muted",
+            "accent",
+            "cover",
+            "#ffd08a"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "description": "A font on this computer."
+        },
+        "css": {
+          "description": "Your own CSS for this widget. Blocks have their kind as a class, such as .text or .art, and the widget itself is :scope. A list has one line in each text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "examples": [
+            ".art { border-radius: 50% }"
+          ]
+        }
+      },
+      "required": [
+        "custom"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "when": {
+      "type": "string",
+      "pattern": "^(not )?(playing|paused|singing|synced|unsynced|noLyrics|instrumental|hover|width *[<>] *\\d+)( and (not )?(playing|paused|singing|synced|unsynced|noLyrics|instrumental|hover|width *[<>] *\\d+))*$",
+      "description": "Only there while this is true. Join with “and”, turn around with “not”. “width > 240” is the width of the widget in pixels.\nplaying: Music is playing.\npaused: Music is paused.\nsinging: There is a line to show, so {line} is not empty.\nsynced: There are lyrics with timing.\nunsynced: There are lyrics, but without timing.\nnoLyrics: No lyrics were found.\ninstrumental: The song has no words.\nhover: The mouse is over the widget.",
+      "examples": [
+        "playing",
+        "paused",
+        "singing",
+        "synced",
+        "unsynced",
+        "noLyrics",
+        "instrumental",
+        "hover",
+        "width > 240",
+        "playing and not hover"
+      ]
+    },
+    "click": {
+      "description": "What a click does. { \"open\": \"…\" } opens a file, folder, program or link.",
+      "anyOf": [
+        {
+          "enum": [
+            "playPause",
+            "next",
+            "previous",
+            "shuffle",
+            "repeat",
+            "openLyrics",
+            "openPlayer",
+            "menu",
+            "customize"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "open": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "open"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "width": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2000,
+          "description": ""
+        },
+        {
+          "enum": [
+            "content"
+          ],
+          "description": ""
+        }
+      ],
+      "description": "Pixels, or “content” to take only the room it needs."
+    },
+    "padding": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 40,
+      "description": "Room inside the block, in pixels."
+    },
+    "color": {
+      "type": "string",
+      "description": "Of the words and symbols. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "background": {
+      "type": "string",
+      "description": "Behind the block. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "radius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 99,
+      "description": "Round corners, in pixels."
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "From 0, invisible, to 1."
+    },
+    "behind": {
+      "type": "boolean",
+      "description": "Behind the other blocks, as wide and high as the whole widget."
+    },
+    "class": {
+      "type": "string",
+      "pattern": "^[A-Za-z][\\w-]*( [A-Za-z][\\w-]*)*$",
+      "description": "A name for your own CSS: “big” is .big there."
+    },
+    "row.gap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Room between the parts, in pixels."
+    },
+    "row.align": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "description": "Where it goes when there is room to spare."
+    },
+    "column.gap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Room between the parts, in pixels."
+    },
+    "text.size": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 40,
+      "description": "In pixels. 14 unless you say otherwise."
+    },
+    "text.weight": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 900,
+      "description": "400 is regular, 600 is bold."
+    },
+    "text.align": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "description": "Where it goes when there is room to spare."
+    },
+    "text.italic": {
+      "type": "boolean",
+      "description": "Slanted."
+    },
+    "lyrics.before": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "How many lines to show before the one being sung."
+    },
+    "lyrics.after": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "How many lines to show after the one being sung."
+    },
+    "lyrics.align": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "description": "Where lines go when there is room to spare."
+    },
+    "lyrics.gap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "description": "Room between lines, in pixels."
+    },
+    "lyrics.font": {
+      "type": "string",
+      "description": "A font on this computer."
+    },
+    "lyrics.cjkFont": {
+      "type": "string",
+      "description": "A font for Chinese, Japanese and Korean, for what the other one lacks."
+    },
+    "lyrics.size": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 40,
+      "description": "Of the line being sung, in pixels."
+    },
+    "lyrics.otherSize": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 40,
+      "description": "Of the other lines, in pixels."
+    },
+    "lyrics.weight": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 900,
+      "description": "Of the line being sung. 400 is regular, 600 is bold."
+    },
+    "lyrics.otherWeight": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 900,
+      "description": "Of the other lines."
+    },
+    "lyrics.italic": {
+      "type": "boolean",
+      "description": "Slanted."
+    },
+    "lyrics.outline": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 6,
+      "description": "Thickness of a line around the letters, in pixels."
+    },
+    "lyrics.outlineColor": {
+      "type": "string",
+      "description": "Of the outline. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "lyrics.shadow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "description": "How far a shadow spreads, in pixels."
+    },
+    "lyrics.shadowColor": {
+      "type": "string",
+      "description": "Of the shadow. A bright one looks like a glow. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "lyrics.sung": {
+      "type": "string",
+      "description": "Of the lines that are over. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "lyrics.singing": {
+      "type": "string",
+      "description": "Of the line being sung, or of its sung words when words is on. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "lyrics.upcoming": {
+      "type": "string",
+      "description": "Of the lines, and words, still to come. text, muted, accent, cover (the strongest colour of the cover) or any CSS colour such as #ffd08a.",
+      "examples": [
+        "text",
+        "muted",
+        "accent",
+        "cover",
+        "#ffd08a"
+      ]
+    },
+    "lyrics.long": {
+      "enum": [
+        "shrink",
+        "scroll",
+        "wrap",
+        "cut"
+      ],
+      "description": "A line that does not fit gets smaller, moves along as it is sung, takes two rows or ends in dots."
+    },
+    "lyrics.change": {
+      "enum": [
+        "none",
+        "fade",
+        "slide",
+        "roll"
+      ],
+      "description": "How the next line arrives."
+    },
+    "lyrics.duration": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2000,
+      "description": "How long that takes, in milliseconds."
+    },
+    "lyrics.easing": {
+      "enum": [
+        "smooth",
+        "linear",
+        "bounce"
+      ],
+      "description": "How it speeds up and slows down."
+    },
+    "lyrics.words": {
+      "enum": [
+        "none",
+        "fill",
+        "glow",
+        "grow"
+      ],
+      "description": "What the words do as they are sung. Only for songs with word timing, unless guessWords is on."
+    },
+    "lyrics.guessWords": {
+      "type": "boolean",
+      "description": "Without word timing, spread the words evenly over the line."
+    },
+    "lyrics.pause": {
+      "type": "string",
+      "description": "For a pause in the singing: dots, or any words and placeholders, such as ♪ or {title}. Empty shows nothing.",
+      "examples": [
+        "dots",
+        "♪",
+        "{title}",
+        ""
+      ]
+    },
+    "lyrics.idle": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Any words and placeholders. {line|title} shows the title while there is no line.\nline: The line being sung. Empty while paused, before the first line and without synced lyrics.\nnextLine: The next line with words. Empty whenever line is.\npreviousLine: The previous line with words.\ntitle: The name of the song.\nartist: Who it is by.\nalbum: The album.\nplayer: The app that is playing.\nposition: How far into the song, such as 1:23.\nduration: How long the song is.",
+        "examples": [
+          "{line|title}",
+          "{nextLine|artist}",
+          "{title} · {artist}"
+        ]
+      },
+      "description": "Lines to show when nothing is sung: while paused, before the first line and without synced lyrics."
+    },
+    "image.size": {
+      "type": "number",
+      "minimum": 4,
+      "maximum": 200,
+      "description": "Height in pixels."
+    },
+    "buttons.gap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Room between the parts, in pixels."
+    },
+    "buttons.size": {
+      "type": "number",
+      "minimum": 8,
+      "maximum": 40,
+      "description": "Of the symbols, in pixels."
+    },
+    "progress.of": {
+      "enum": [
+        "song",
+        "line"
+      ],
+      "description": "What it follows. The song unless you say otherwise."
+    },
+    "progress.click": {
+      "description": "What a click does. { \"open\": \"…\" } opens a file, folder, program or link.",
+      "anyOf": [
+        {
+          "enum": [
+            "playPause",
+            "next",
+            "previous",
+            "shuffle",
+            "repeat",
+            "openLyrics",
+            "openPlayer",
+            "menu",
+            "customize",
+            "seek"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "open": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "open"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "custom.height": {
+      "type": "number",
+      "minimum": 4,
+      "maximum": 48,
+      "description": "In pixels. The block itself says what is normal."
+    },
+    "custom.options": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      },
+      "description": "What this block lets you change. The file of the block says what there is."
+    },
+    "button": {
+      "anyOf": [
+        {
+          "enum": [
+            "playPause",
+            "next",
+            "previous",
+            "shuffle",
+            "repeat",
+            "openLyrics",
+            "openPlayer",
+            "menu",
+            "customize"
+          ]
+        },
+        {
+          "type": "object",
+          "description": "Your own button.",
+          "properties": {
+            "icon": {
+              "description": "A name, or the code of any Segoe Fluent Icons symbol, such as E8B7.",
+              "anyOf": [
+                {
+                  "enum": [
+                    "play",
+                    "pause",
+                    "next",
+                    "previous",
+                    "shuffle",
+                    "repeat",
+                    "repeatOne",
+                    "lyrics",
+                    "open",
+                    "more",
+                    "folder",
+                    "music",
+                    "heart",
+                    "star",
+                    "link",
+                    "globe",
+                    "home",
+                    "search",
+                    "settings",
+                    "volume",
+                    "headphones",
+                    "game",
+                    "mail",
+                    "calculator"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9A-Fa-f]{4}$"
+                }
+              ]
+            },
+            "click": {
+              "description": "What a click does. { \"open\": \"…\" } opens a file, folder, program or link.",
+              "anyOf": [
+                {
+                  "enum": [
+                    "playPause",
+                    "next",
+                    "previous",
+                    "shuffle",
+                    "repeat",
+                    "openLyrics",
+                    "openPlayer",
+                    "menu",
+                    "customize"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "open": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "open"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "label": {
+              "type": "string",
+              "description": "What it does, for screen readers."
+            }
+          },
+          "required": [
+            "icon",
+            "click"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "block": {
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Blocks side by side.",
+          "properties": {
+            "row": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "gap": {
+              "$ref": "#/$defs/row.gap"
+            },
+            "align": {
+              "$ref": "#/$defs/row.align"
+            }
+          },
+          "required": [
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Blocks below each other.",
+          "properties": {
+            "column": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "gap": {
+              "$ref": "#/$defs/column.gap"
+            }
+          },
+          "required": [
+            "column"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "One line of text.",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Any words and placeholders. {line|title} shows the title while there is no line.\nline: The line being sung. Empty while paused, before the first line and without synced lyrics.\nnextLine: The next line with words. Empty whenever line is.\npreviousLine: The previous line with words.\ntitle: The name of the song.\nartist: Who it is by.\nalbum: The album.\nplayer: The app that is playing.\nposition: How far into the song, such as 1:23.\nduration: How long the song is.",
+              "examples": [
+                "{line|title}",
+                "{nextLine|artist}",
+                "{title} · {artist}"
+              ]
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "size": {
+              "$ref": "#/$defs/text.size"
+            },
+            "weight": {
+              "$ref": "#/$defs/text.weight"
+            },
+            "align": {
+              "$ref": "#/$defs/text.align"
+            },
+            "italic": {
+              "$ref": "#/$defs/text.italic"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "The line being sung and the ones around it. Takes every option of a style, which then wins over the style.",
+          "properties": {
+            "lyrics": {
+              "anyOf": [
+                {
+                  "const": true,
+                  "description": ""
+                },
+                {
+                  "type": "string",
+                  "description": ""
+                }
+              ],
+              "description": "true for the style chosen in the menu, or the name of a style, such as “karaoke”."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "before": {
+              "$ref": "#/$defs/lyrics.before"
+            },
+            "after": {
+              "$ref": "#/$defs/lyrics.after"
+            },
+            "align": {
+              "$ref": "#/$defs/lyrics.align"
+            },
+            "gap": {
+              "$ref": "#/$defs/lyrics.gap"
+            },
+            "font": {
+              "$ref": "#/$defs/lyrics.font"
+            },
+            "cjkFont": {
+              "$ref": "#/$defs/lyrics.cjkFont"
+            },
+            "size": {
+              "$ref": "#/$defs/lyrics.size"
+            },
+            "otherSize": {
+              "$ref": "#/$defs/lyrics.otherSize"
+            },
+            "weight": {
+              "$ref": "#/$defs/lyrics.weight"
+            },
+            "otherWeight": {
+              "$ref": "#/$defs/lyrics.otherWeight"
+            },
+            "italic": {
+              "$ref": "#/$defs/lyrics.italic"
+            },
+            "outline": {
+              "$ref": "#/$defs/lyrics.outline"
+            },
+            "outlineColor": {
+              "$ref": "#/$defs/lyrics.outlineColor"
+            },
+            "shadow": {
+              "$ref": "#/$defs/lyrics.shadow"
+            },
+            "shadowColor": {
+              "$ref": "#/$defs/lyrics.shadowColor"
+            },
+            "sung": {
+              "$ref": "#/$defs/lyrics.sung"
+            },
+            "singing": {
+              "$ref": "#/$defs/lyrics.singing"
+            },
+            "upcoming": {
+              "$ref": "#/$defs/lyrics.upcoming"
+            },
+            "long": {
+              "$ref": "#/$defs/lyrics.long"
+            },
+            "change": {
+              "$ref": "#/$defs/lyrics.change"
+            },
+            "duration": {
+              "$ref": "#/$defs/lyrics.duration"
+            },
+            "easing": {
+              "$ref": "#/$defs/lyrics.easing"
+            },
+            "words": {
+              "$ref": "#/$defs/lyrics.words"
+            },
+            "guessWords": {
+              "$ref": "#/$defs/lyrics.guessWords"
+            },
+            "pause": {
+              "$ref": "#/$defs/lyrics.pause"
+            },
+            "idle": {
+              "$ref": "#/$defs/lyrics.idle"
+            }
+          },
+          "required": [
+            "lyrics"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "The cover, this many pixels wide.",
+          "properties": {
+            "art": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 48,
+              "description": "Pixels."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            }
+          },
+          "required": [
+            "art"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A picture: a full path, or a file in the layouts folder.",
+          "properties": {
+            "image": {
+              "type": "string",
+              "description": "For example logo.png or D:/Pictures/logo.png."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "size": {
+              "$ref": "#/$defs/image.size"
+            }
+          },
+          "required": [
+            "image"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Buttons you can click.",
+          "properties": {
+            "buttons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/button"
+              },
+              "description": "Buttons, in this order."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "gap": {
+              "$ref": "#/$defs/buttons.gap"
+            },
+            "size": {
+              "$ref": "#/$defs/buttons.size"
+            }
+          },
+          "required": [
+            "buttons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A bar, this many pixels thick.",
+          "properties": {
+            "progress": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 48,
+              "description": "Pixels."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/progress.click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "of": {
+              "$ref": "#/$defs/progress.of"
+            }
+          },
+          "required": [
+            "progress"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Empty room: this many pixels, or true for all that is left.",
+          "properties": {
+            "spacer": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": ""
+                },
+                {
+                  "const": true,
+                  "description": ""
+                }
+              ],
+              "description": "Pixels, or true for all that is left."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            }
+          },
+          "required": [
+            "spacer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A block of your own, made with HTML: a file in the blocks folder.",
+          "properties": {
+            "custom": {
+              "type": "string",
+              "description": "The name of the file, without .html. record, waves and starter come with lyra."
+            },
+            "when": {
+              "$ref": "#/$defs/when"
+            },
+            "click": {
+              "$ref": "#/$defs/click"
+            },
+            "width": {
+              "$ref": "#/$defs/width"
+            },
+            "padding": {
+              "$ref": "#/$defs/padding"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/background"
+            },
+            "radius": {
+              "$ref": "#/$defs/radius"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            },
+            "behind": {
+              "$ref": "#/$defs/behind"
+            },
+            "class": {
+              "$ref": "#/$defs/class"
+            },
+            "height": {
+              "$ref": "#/$defs/custom.height"
+            },
+            "options": {
+              "$ref": "#/$defs/custom.options"
+            }
+          },
+          "required": [
+            "custom"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

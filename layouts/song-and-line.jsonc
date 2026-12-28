@@ -1,0 +1,21 @@
+{
+  "$schema": "./layout.schema.json",
+  "name": "Song, line and buttons",
+  "gap": 10,
+  "row": [
+    { "art": 34, "radius": 4, "click": "openPlayer", "when": "width > 240" },
+    {
+      "column": [
+        { "lyrics": true, "after": 0 },
+        { "text": "{title} · {artist}", "size": 12, "color": "muted", "when": "singing" },
+        { "text": "{artist}", "size": 12, "color": "muted", "when": "not singing" }
+      ]
+    },
+    {
+      "buttons": ["previous", "playPause", "next"],
+      "size": 16,
+      "gap": 4,
+      "when": "width > 240"
+    }
+  ]
+}

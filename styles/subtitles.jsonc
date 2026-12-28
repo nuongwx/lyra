@@ -1,0 +1,12 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Film subtitles",
+  "align": "center",
+  "size": 15,
+  "singing": "#fff",
+  "upcoming": "#ffffffb0",
+  "outline": 3,
+  "outlineColor": "#000",
+  "change": "none",
+  "pause": ""
+}

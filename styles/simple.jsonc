@@ -1,0 +1,7 @@
+{
+  "$schema": "./style.schema.json",
+  "name": "Simple",
+  "singing": "text",
+  "upcoming": "muted",
+  "change": "fade"
+}
