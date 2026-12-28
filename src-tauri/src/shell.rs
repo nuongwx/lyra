@@ -1,7 +1,7 @@
 use std::time::Instant;
 
 use tauri::{
-    menu::{CheckMenuItem, ContextMenu, Menu, MenuItem, PredefinedMenuItem, Submenu},
+    menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Emitter, Manager, WebviewWindow, WebviewWindowBuilder, Wry,
 };
@@ -178,6 +178,8 @@ pub fn add_tray_icon(app: &AppHandle) -> tauri::Result<()> {
 
 #[cfg(windows)]
 pub fn popup_menu(window: &WebviewWindow) -> tauri::Result<()> {
+    use tauri::menu::ContextMenu;
+
     let app = window.app_handle();
     let menu = menu(app)?;
     let tray = app.tray_by_id(TRAY).ok_or(tauri::Error::WindowNotFound)?;
