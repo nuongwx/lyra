@@ -15,7 +15,7 @@ async-trait.workspace = true
 [target.'cfg(windows)'.dependencies]
 tokio.workspace = true
 tracing.workspace = true
-windows = { version = "0.61", features = [
+windows = { version = "0.62", features = [
     "Foundation",
     "Foundation_Collections",
     "Media",
@@ -24,7 +24,7 @@ windows = { version = "0.61", features = [
 ] }
 
 [target.'cfg(windows)'.dev-dependencies]
-windows = { version = "0.61", features = ["Media_Playback"] }
+windows = { version = "0.62", features = ["Media_Playback"] }
 
 [lints]
 workspace = true
